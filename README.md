@@ -16,6 +16,8 @@
 
 <br/>
 
+![Kuber AI Interactive Demo](docs/demo.gif)
+
 ![Kuber AI Landing Page](docs/landing.png)
 
 
