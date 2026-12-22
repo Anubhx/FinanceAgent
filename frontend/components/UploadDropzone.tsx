@@ -5,7 +5,7 @@ import axios from "axios";
 import { useAuth } from "@clerk/nextjs";
 
 export default function UploadDropzone() {
-  const { userId } = useAuth();
+  const { userId, getToken } = useAuth();
   const [file, setFile] = useState<File | null>(null);
   const [password, setPassword] = useState("");
   const [isPasswordRequired, setIsPasswordRequired] = useState(false);
@@ -29,7 +29,6 @@ export default function UploadDropzone() {
     setStatus("uploading");
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("user_id", userId);
     formData.append("password", password);
 
     try {
@@ -37,7 +36,10 @@ export default function UploadDropzone() {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/upload`,
         formData,
         {
-          headers: { "Content-Type": "multipart/form-data" },
+          headers: {
+            "Content-Type": "multipart/form-data",
+            Authorization: `Bearer ${await getToken()}`,
+          },
         }
       );
 
@@ -55,77 +57,62 @@ export default function UploadDropzone() {
   };
 
   return (
-    <div className="w-full max-w-xl mx-auto">
-      <div className="bg-white/5 border-2 border-dashed border-white/10 rounded-3xl p-12 transition-all hover:border-blue-500/50 group text-center">
+    <div className="mt-8">
+      <div className="bg-sheet border border-dashed border-muted/50 rounded-lg p-6 focus-within:border-accent">
         {!file ? (
-          <label className="cursor-pointer">
-            <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">📂</div>
-            <h3 className="text-xl font-bold mb-2">Click to upload statement</h3>
-            <p className="text-slate-400 text-sm">PDF or CSV files supported</p>
-            <input 
-              type="file" 
-              className="hidden" 
-              accept=".pdf,.csv" 
-              onChange={handleFileChange} 
-            />
+          <label className="block cursor-pointer text-center py-8">
+            <span className="inline-flex h-10 px-4 items-center rounded-md bg-accent text-white font-semibold">
+              Choose file
+            </span>
+            <span className="block mt-3 text-sm text-muted">PDF or CSV</span>
+            <input type="file" className="sr-only" accept=".pdf,.csv" onChange={handleFileChange} />
           </label>
         ) : (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between bg-white/5 p-4 rounded-2xl border border-white/10">
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">📄</span>
-                <div className="text-left">
-                  <p className="font-medium truncate max-w-[200px]">{file.name}</p>
-                  <p className="text-xs text-slate-500">{(file.size / 1024).toFixed(1)} KB</p>
-                </div>
+          <div className="space-y-5">
+            <div className="flex items-center justify-between gap-3 border-b border-rule pb-4">
+              <div className="min-w-0">
+                <p className="font-medium break-all">{file.name}</p>
+                <p className="text-xs text-muted figures">{(file.size / 1024).toFixed(1)} KB</p>
               </div>
-              <button 
-                onClick={() => setFile(null)}
-                className="text-slate-500 hover:text-white transition-colors"
-              >
-                ✕
+              <button type="button" onClick={() => setFile(null)} className="h-8 px-3 shrink-0 rounded-md border border-rule text-sm hover:bg-accent-soft">
+                Remove
               </button>
             </div>
 
             {isPasswordRequired && (
-              <div className="text-left space-y-2">
-                <label className="text-sm font-medium text-slate-400">PDF Password (if protected)</label>
-                <input 
-                  type="password" 
+              <label className="block text-sm font-medium">
+                PDF password (leave empty if the file is not locked)
+                <input
+                  type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password..."
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors"
+                  className="mt-1.5 w-full h-10 rounded-md border border-rule px-3 font-normal"
                 />
-                <p className="text-xs text-slate-500 italic">Passwords are never stored on our servers.</p>
-              </div>
+              </label>
             )}
 
-            <button 
+            <button
+              type="button"
               onClick={handleUpload}
               disabled={status === "uploading"}
-              className={`w-full py-4 rounded-xl font-bold transition-all active:scale-95 ${
-                status === "uploading" 
-                ? "bg-slate-700 cursor-not-allowed" 
-                : "bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-500/20"
-              }`}
+              className="w-full h-11 rounded-md bg-accent text-white font-semibold hover:bg-accent-hover disabled:opacity-60 disabled:cursor-wait"
             >
-              {status === "uploading" ? "Parsing Statement..." : "Confirm & Parse"}
+              {status === "uploading" ? "Reading statement…" : "Read statement"}
             </button>
           </div>
         )}
       </div>
 
       {status === "success" && (
-        <div className="mt-6 bg-green-500/10 border border-green-500/20 text-green-400 p-4 rounded-2xl text-center text-sm font-medium">
-          ✅ {message}
-        </div>
+        <p role="status" className="mt-4 border-l-4 border-credit bg-sheet px-4 py-3 text-sm">
+          <strong className="text-credit">Done.</strong> {message}
+        </p>
       )}
 
       {status === "error" && (
-        <div className="mt-6 bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-2xl text-center text-sm font-medium">
-          ❌ {message}
-        </div>
+        <p role="alert" className="mt-4 border-l-4 border-debit bg-sheet px-4 py-3 text-sm">
+          <strong className="text-debit">Upload failed.</strong> {message}
+        </p>
       )}
     </div>
   );

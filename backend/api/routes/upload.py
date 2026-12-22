@@ -1,4 +1,5 @@
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException
+from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
+from api.auth import current_user
 from parser.pdf_parser import unlock_and_extract_text
 from parser.csv_parser import parse_csv
 from parser.normaliser import normalise_transactions, extract_from_text
@@ -9,7 +10,7 @@ router = APIRouter()
 @router.post("/upload")
 async def upload_statement(
     file: UploadFile = File(...),
-    user_id: str = Form(...),
+    user_id: str = Depends(current_user),
     password: str = Form(default=""),  # Optional — never stored after use
 ):
     upsert_user(user_id)
