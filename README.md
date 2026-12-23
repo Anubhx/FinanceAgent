@@ -16,25 +16,79 @@
 
 ## Demo
 
-Recorded on a local build with sample data. Sign-in and AI responses are stand-ins, so no real account or document appears.
+<p align="center">
+  <em>Recorded with deterministic sample data on the Obsidian UI — every tile shows its live loading and transition motion.</em>
+</p>
 
-### The landing page, top to bottom
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/media/bento/statement-run.gif" alt="Statement run 4-step pipeline" width="100%" />
+      <br />
+      <sub><strong>01 · Statement Run</strong> — Upload, Read, Sort &amp; Answer pipeline</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/media/bento/data-flow.gif" alt="Data flow from PDF or CSV into Kuber AI" width="100%" />
+      <br />
+      <sub><strong>02 · Data Flow</strong> — PDF/CSV routed to Dashboard, Chat &amp; Memory</sub>
+    </td>
+  </tr>
+</table>
 
-![The landing page, top to bottom](docs/media/kuber-home.gif)
+<table width="100%">
+  <tr>
+    <td width="51%" align="center" valign="top">
+      <img src="docs/media/bento/category-bars.gif" alt="Monthly spend by category bars" width="100%" />
+      <br />
+      <sub><strong>03 · Category Breakdown</strong> — Sorted spend bars with live totals</sub>
+    </td>
+    <td width="49%" align="center" valign="top">
+      <img src="docs/media/bento/weekly-spend.gif" alt="Weekly spending comparison bars" width="100%" />
+      <br />
+      <sub><strong>04 · Weekly Hotspots</strong> — Week-by-week spending comparison</sub>
+    </td>
+  </tr>
+</table>
 
-[4K video](docs/media/kuber-home-4k.mp4)
+<table width="100%">
+  <tr>
+    <td width="58%" align="center" valign="top">
+      <img src="docs/media/bento/month-calendar.gif" alt="30-day spending calendar heatmap" width="100%" />
+      <br />
+      <sub><strong>05 · Monthly Heatmap</strong> — Daily spend intensity &amp; income markers</sub>
+    </td>
+    <td width="42%" align="center" valign="top">
+      <img src="docs/media/bento/fixed-share.gif" alt="Fixed obligations radial ring at 82%" width="100%" />
+      <br />
+      <sub><strong>06 · Fixed Share</strong> — 82% allocated to rent, bills &amp; SIP</sub>
+    </td>
+  </tr>
+</table>
 
-### Stepping through a statement run, then the savings slider
+<table width="100%">
+  <tr>
+    <td width="46%" align="center" valign="top">
+      <img src="docs/media/bento/chat-answer.gif" alt="Agentic chat answering spending question" width="100%" />
+      <br />
+      <sub><strong>07 · Agentic Chat</strong> — Natural-language anomaly &amp; spend Q&amp;A</sub>
+    </td>
+    <td width="54%" align="center" valign="top">
+      <img src="docs/media/bento/savings-slider.gif" alt="Interactive monthly savings projection slider" width="100%" />
+      <br />
+      <sub><strong>08 · Savings Projector</strong> — 1-, 3- &amp; 5-year compounding cuts</sub>
+    </td>
+  </tr>
+</table>
 
-![Stepping through a statement run, then the savings slider](docs/media/kuber-inspect.gif)
-
-[4K video](docs/media/kuber-inspect-4k.mp4)
-
-### Dashboard and chat
-
-![Dashboard and chat](docs/media/kuber-app.gif)
-
-[4K video](docs/media/kuber-app-4k.mp4)
+<details>
+  <summary>Full-page walkthrough recordings (GIF &amp; 4K MP4)</summary>
+  <br />
+  <ul>
+    <li><strong>Landing page, top to bottom:</strong> <a href="docs/media/kuber-home.gif">GIF</a> · <a href="docs/media/kuber-home-4k.mp4">4K MP4</a></li>
+    <li><strong>Statement run &amp; savings slider:</strong> <a href="docs/media/kuber-inspect.gif">GIF</a> · <a href="docs/media/kuber-inspect-4k.mp4">4K MP4</a></li>
+    <li><strong>Dashboard &amp; chat:</strong> <a href="docs/media/kuber-app.gif">GIF</a> · <a href="docs/media/kuber-app-4k.mp4">4K MP4</a></li>
+  </ul>
+</details>
 
 
 
