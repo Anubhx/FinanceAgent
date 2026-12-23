@@ -7,6 +7,7 @@ CATEGORIES = [
     "Utilities", "Healthcare", "Rent", "Salary/Income",
     "Investment", "ATM/Cash", "Transfer", "EMI/Loan", "Other"
 ]
+BATCH_SIZE = 30
 
 def _safe_parse_json(text: str) -> list:
     """Robustly parse a potentially truncated JSON array from a string."""
@@ -41,23 +42,29 @@ def normalise_transactions(raw_transactions: list[dict]) -> list[dict]:
     if not raw_transactions:
         return []
 
-    sample = raw_transactions[:30]
+    # Batched so each reply fits in one response; every row is kept.
+    result = []
+    for start in range(0, len(raw_transactions), BATCH_SIZE):
+        result.extend(_categorise(raw_transactions[start:start + BATCH_SIZE]))
+    return result
+
+
+def _categorise(batch: list[dict]) -> list[dict]:
     prompt = f"""Categorize these bank transactions. Return ONLY a JSON array.
 Each item must have: date (string), name (string), amount (float, negative=expense), category (one of: {', '.join(CATEGORIES)}).
 No explanation, no markdown.
 
 Transactions:
-{json.dumps(sample, indent=2)}
+{json.dumps(batch, indent=2)}
 """
-    response = call_gemini(prompt)
-    result = _safe_parse_json(response)
+    result = _safe_parse_json(call_gemini(prompt))
 
-    if result:
+    # A short reply would silently drop rows, so keep the originals instead.
+    if len(result) == len(batch):
         return result
 
-    # Fallback: passthrough with "Other" category
     return [{"date": t.get("date", ""), "name": t.get("description", t.get("name", "")),
-             "amount": t.get("amount", 0), "category": "Other"} for t in sample]
+             "amount": t.get("amount", 0), "category": "Other"} for t in batch]
 
 
 def extract_from_text(raw_text: str) -> list[dict]:

@@ -1,7 +1,5 @@
 <div align="center">
-  <div style="background-color: #2563EB; width: 64px; height: 64px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: bold; color: white; margin: 0 auto 16px auto; box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);">
-    K
-  </div>
+  <img src="frontend/public/logo.svg" alt="" width="80" height="80">
   <h1>Kuber AI</h1>
   <p><strong>Your Ultimate Agentic Personal Finance Assistant 🚀</strong></p>
 
@@ -16,9 +14,29 @@
 
 <br/>
 
-![Kuber AI Interactive Demo](docs/demo.gif)
+## Demo
 
-![Kuber AI Landing Page](docs/landing.png)
+Recorded on a local build with sample data. Sign-in and AI responses are stand-ins, so no real account or document appears.
+
+### The landing page, top to bottom
+
+![The landing page, top to bottom](docs/media/kuber-home.gif)
+
+[4K video](docs/media/kuber-home-4k.mp4)
+
+### Stepping through a statement run, then the savings slider
+
+![Stepping through a statement run, then the savings slider](docs/media/kuber-inspect.gif)
+
+[4K video](docs/media/kuber-inspect-4k.mp4)
+
+### Dashboard and chat
+
+![Dashboard and chat](docs/media/kuber-app.gif)
+
+[4K video](docs/media/kuber-app-4k.mp4)
+
+
 
 
 **Kuber AI** is a state-of-the-art, multi-agent financial platform that automatically parses locked bank statements and turns them into actionable, persistent insights. Powered by Google's **Gemini 1.5 Flash** and orchestrated dynamically via **LangGraph**, Kuber AI doesn’t just show you charts—it remembers your goals, detects spending anomalies, and chats with you to create personalized savings plans.

@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2563eb" />
-  <text x="32" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="bold" font-size="34" fill="#ffffff" text-anchor="middle">K</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f5c43"/><path d="M18 14v36" stroke="#fff" stroke-width="7"/><path d="M45 15 24 34" stroke="#fff" stroke-width="7" fill="none"/><path d="M29 31h9v9h9v10" stroke="#e8c15a" stroke-width="6" fill="none" stroke-linejoin="miter"/></svg>

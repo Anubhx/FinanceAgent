@@ -1,8 +1,9 @@
 import { ClerkProvider, SignInButton, Show, UserButton } from "@clerk/nextjs";
+import Link from "next/link";
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { Public_Sans } from "next/font/google";
 
-const inter = Inter({ subsets: ["latin"] });
+const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata = {
   title: "Kuber AI — Your Personal Finance AI",
@@ -16,36 +17,38 @@ export default function RootLayout({
 }) {
   return (
     <ClerkProvider>
-      <html lang="en" className="dark">
-        <body className={`${inter.className} bg-slate-950 text-slate-50 min-h-screen antialiased`}>
-          <header className="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/10 px-6 py-4 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20">
-                K
-              </div>
-              <span className="text-xl font-bold tracking-tight">Kuber AI</span>
+      <html lang="en">
+        <body className={`${publicSans.variable} font-sans min-h-screen antialiased`}>
+          <header className="border-b border-rule bg-sheet">
+            <div className="max-w-5xl mx-auto px-5 min-h-14 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight">
+                <img src="/logo.svg" alt="" width={28} height={28} />
+                Kuber <span className="text-accent">AI</span>
+              </Link>
+              <nav aria-label="Sections" className="landing-links text-sm text-muted">
+                <a href="/#how" className="hover:text-ink">How it works</a>
+                <a href="/#ask" className="hover:text-ink">Ask</a>
+                <a href="/#data" className="hover:text-ink">Your data</a>
+                <a href="/#save" className="hover:text-ink">Savings</a>
+              </nav>
+              <nav className="flex items-center gap-5 text-sm">
+                <Show when="signed-in">
+                  <Link href="/dashboard" className="text-muted hover:text-ink">Dashboard</Link>
+                  <Link href="/chat" className="text-muted hover:text-ink">Chat</Link>
+                  <Link href="/upload" className="text-muted hover:text-ink">Upload</Link>
+                  <UserButton />
+                </Show>
+                <Show when="signed-out">
+                  <SignInButton mode="modal">
+                    <button className="h-8 px-3 rounded-md border border-rule font-semibold hover:bg-accent-soft">
+                      Sign in
+                    </button>
+                  </SignInButton>
+                </Show>
+              </nav>
             </div>
-            <nav className="flex items-center gap-6">
-              <Show when="signed-in">
-                <div className="flex gap-6 mr-6">
-                  <a href="/dashboard" className="text-sm font-medium text-slate-400 hover:text-white transition-colors">Dashboard</a>
-                  <a href="/chat" className="text-sm font-medium text-slate-400 hover:text-white transition-colors">Chat</a>
-                  <a href="/upload" className="text-sm font-medium text-slate-400 hover:text-white transition-colors">Upload</a>
-                </div>
-                <UserButton />
-              </Show>
-              <Show when="signed-out">
-                <SignInButton mode="modal">
-                  <button className="bg-white text-slate-950 px-4 py-2 rounded-full text-sm font-semibold hover:bg-slate-200 transition-all active:scale-95">
-                    Sign In
-                  </button>
-                </SignInButton>
-              </Show>
-            </nav>
           </header>
-          <main className="pt-20">
-            {children}
-          </main>
+          <main>{children}</main>
         </body>
       </html>
     </ClerkProvider>
