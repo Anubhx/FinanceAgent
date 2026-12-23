@@ -1,21 +1,6 @@
-/* The home page is dark; the workspace pages stay on the light ledger theme.
-   Overriding the tokens on body also restyles the shared header while here. */
-body:has(.obsidian) {
-  --color-paper: #070806;
-  --color-sheet: #10140e;
-  --color-ink: #f4f7f0;
-  --color-muted: #9ba396;
-  --color-rule: rgba(255, 255, 255, 0.09);
-  --color-accent: #c4ff29;
-  --color-accent-hover: #d6ff66;
-  --color-accent-soft: #1a2412;
-  --color-debit: #ff8f73;
-  --color-credit: #c4ff29;
-  color-scheme: dark;
-}
-body:has(.obsidian) header { position: sticky; top: 0; z-index: 20; }
+/* Home page section navigation and typography layout helpers. */
 @media (min-width: 900px) { body:has(.obsidian) nav.landing-links { display: flex; gap: 1.5rem; } }
-.obsidian { font-family: var(--font-display), var(--font-body), sans-serif; overflow-x: clip; }
+.obsidian { overflow-x: clip; }
 .obsidian :is(.font-mono, pre) { font-family: var(--font-code), ui-monospace, monospace; }
 .obsidian section[id] { scroll-margin-top: 5rem; }
 .obsidian h2 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }

@@ -8,6 +8,7 @@ env_path = os.path.join(backend_dir, ".env")
 load_dotenv(env_path)
 
 from mem0 import Memory
+from agent.gemini_client import GEMINI_MODEL, get_primary_key
 
 # Configuration for Mem0 with Pinecone and Gemini
 config = {
@@ -23,15 +24,15 @@ config = {
     "llm": {
         "provider": "gemini",
         "config": {
-            "model": "gemini-flash-latest",
-            "api_key": os.getenv("GEMINI_API_KEY_1"),
+            "model": GEMINI_MODEL,
+            "api_key": get_primary_key(),
         },
     },
     "embedder": {
         "provider": "gemini",
         "config": {
             "model": "models/embedding-001",
-            "api_key": os.getenv("GEMINI_API_KEY_1"),
+            "api_key": get_primary_key(),
         },
     },
 }

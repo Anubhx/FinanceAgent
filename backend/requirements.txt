@@ -14,3 +14,4 @@ apscheduler
 pydantic
 python-multipart
 clerk-backend-api
+psycopg[binary]
