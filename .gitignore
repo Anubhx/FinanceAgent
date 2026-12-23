@@ -26,8 +26,10 @@ build
 *.tsbuildinfo
 next-env.d.ts
 
-# clerk configuration
+# clerk and neon local link configuration
 .clerk/
+.neon
+.neon/
 
 # Python
 __pycache__/

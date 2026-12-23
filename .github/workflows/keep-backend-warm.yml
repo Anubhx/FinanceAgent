@@ -1,0 +1,25 @@
+name: Keep Render Backend Warm
+
+on:
+  schedule:
+    # Ping /health every 9 minutes so Render's 15-minute idle sleep does not trigger.
+    # Note: /health does not query Neon Postgres, so Neon stays free to scale to zero when idle.
+    - cron: "*/9 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping backend /health
+        env:
+          RENDER_BACKEND_URL: ${{ vars.RENDER_BACKEND_URL }}
+        run: |
+          if [ -z "$RENDER_BACKEND_URL" ]; then
+            echo "RENDER_BACKEND_URL repository variable is not set yet; skipping."
+            exit 0
+          fi
+          TARGET="${RENDER_BACKEND_URL%/}/health"
+          echo "Pinging $TARGET"
+          curl -fsS --max-time 60 "$TARGET"
+          echo ""

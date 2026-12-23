@@ -41,11 +41,11 @@ export default function DashboardPage() {
   };
 
   const totalExpense = transactions
-    .filter(t => t.amount < 0)
+    .filter((t) => t.amount < 0)
     .reduce((acc, t) => acc + Math.abs(t.amount), 0);
-    
+
   const totalIncome = transactions
-    .filter(t => t.amount > 0)
+    .filter((t) => t.amount > 0)
     .reduce((acc, t) => acc + t.amount, 0);
 
   const categories = Array.from(new Set(transactions.map((t) => t.category)))
@@ -61,55 +61,69 @@ export default function DashboardPage() {
   const ready = !isLoading && !hasError;
 
   return (
-    <div className="max-w-5xl mx-auto px-5 py-8">
+    <div className="max-w-5xl mx-auto px-5 py-10">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-        <button type="button" onClick={fetchData} className="h-8 px-3 rounded-md border border-rule bg-sheet text-sm font-semibold hover:bg-accent-soft">
+        <div>
+          <p className="font-mono text-xs text-muted">ledger overview</p>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-[-0.03em]">Dashboard</h1>
+        </div>
+        <button
+          type="button"
+          onClick={fetchData}
+          className="h-9 px-4 rounded-md border border-rule bg-sheet text-sm font-semibold hover:bg-accent-soft whitespace-nowrap cursor-pointer"
+        >
           Refresh
         </button>
       </div>
 
-      <dl className="mt-5 grid grid-cols-1 sm:grid-cols-3 bg-sheet border border-rule rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-rule">
+      <dl className="mt-6 grid grid-cols-1 sm:grid-cols-3 bg-sheet border border-rule rounded-2xl divide-y sm:divide-y-0 sm:divide-x divide-rule">
         {[
           { label: "Spent", value: totalExpense, tone: "text-debit" },
           { label: "Received", value: totalIncome, tone: "text-credit" },
           { label: "Net", value: totalIncome - totalExpense, tone: "text-ink" },
         ].map((s) => (
-          <div key={s.label} className="px-4 py-3">
-            <dt className="text-sm text-muted">{s.label}</dt>
-            <dd className={`text-2xl font-bold figures ${s.tone}`}>{ready ? rupees(s.value) : "—"}</dd>
+          <div key={s.label} className="px-5 py-4">
+            <dt className="font-mono text-xs text-muted">{s.label}</dt>
+            <dd className={`mt-1 text-2xl font-bold figures ${s.tone}`}>
+              {ready ? rupees(s.value) : "--"}
+            </dd>
           </div>
         ))}
       </dl>
 
       {hasError && (
-        <p role="alert" className="mt-4 border-l-4 border-debit bg-sheet px-4 py-3 text-sm">
+        <p role="alert" className="mt-4 rounded-xl border border-rule border-l-4 border-l-debit bg-sheet px-4 py-3 text-sm">
           <strong className="text-debit">Could not load transactions.</strong> Check that the Kuber API is running, then select Refresh.
         </p>
       )}
 
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-8 items-start">
         <section>
-          <h2 className="mb-3 font-semibold">Recent transactions</h2>
+          <h2 className="mb-3 font-semibold tracking-tight">Recent transactions</h2>
           {isLoading ? (
-            <p role="status" className="bg-sheet border border-rule rounded-lg py-14 text-center text-sm text-muted">Loading transactions…</p>
+            <p role="status" className="bg-sheet border border-rule rounded-2xl py-14 text-center text-sm text-muted">
+              Loading transactions...
+            </p>
           ) : hasError ? null : (
             <TransactionTable transactions={transactions} />
           )}
         </section>
 
-        <section>
-          <h2 className="mb-3 font-semibold">Spending by category</h2>
+        <section className="rounded-2xl border border-rule bg-sheet p-5">
+          <h2 className="mb-4 font-semibold tracking-tight">Spending by category</h2>
           {ready && categories.length > 0 ? (
-            <ul className="space-y-3">
+            <ul className="space-y-3.5">
               {categories.map((c) => (
                 <li key={c.name}>
                   <div className="flex justify-between gap-3 text-sm">
                     <span>{c.name}</span>
-                    <span className="font-semibold figures">{rupees(c.amount)}</span>
+                    <span className="font-mono text-xs font-semibold figures">{rupees(c.amount)}</span>
                   </div>
-                  <div className="mt-1 h-1.5 bg-rule" aria-hidden="true">
-                    <div className="h-full bg-accent" style={{ width: `${(c.amount / totalExpense) * 100}%` }} />
+                  <div className="mt-1.5 h-2 rounded-full bg-accent-soft" aria-hidden="true">
+                    <div
+                      className="h-full rounded-full bg-accent"
+                      style={{ width: `${(c.amount / totalExpense) * 100}%` }}
+                    />
                   </div>
                 </li>
               ))}

@@ -11,14 +11,30 @@ backend_dir = os.path.dirname(current_dir)
 env_path = os.path.join(backend_dir, ".env")
 load_dotenv(env_path)
 
-def get_keys():
-    """Dynamically load keys from environment."""
-    keys = [
-        os.getenv("GEMINI_API_KEY_1"),
-        os.getenv("GEMINI_API_KEY_2"),
-        os.getenv("GEMINI_API_KEY_3"),
-    ]
-    return [k for k in keys if k and len(str(k)) > 10]
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
+_KEY_ENV_NAMES = (
+    *[name for i in range(1, 21) for name in (f"GEMINI_API_KEY_{i}", f"GEMINI_KEY_{i}")],
+    "GEMINI_API_KEY",
+    "GOOGLE_API_KEY",
+)
+
+
+def get_keys() -> list[str]:
+    """Dynamically load deduplicated Gemini API keys from environment."""
+    keys: list[str] = []
+    for name in _KEY_ENV_NAMES:
+        val = (os.getenv(name) or "").strip()
+        if val and len(val) > 10 and val not in keys:
+            keys.append(val)
+    return keys
+
+
+def get_primary_key() -> str | None:
+    """Return the first configured Gemini API key, if any."""
+    keys = get_keys()
+    return keys[0] if keys else None
+
 
 def call_gemini(prompt: str) -> str:
     """
@@ -31,14 +47,13 @@ def call_gemini(prompt: str) -> str:
 
     key_cycle = cycle(keys)
 
-    for _ in range(len(keys)):
+    for idx in range(1, len(keys) + 1):
         key = next(key_cycle)
         try:
             client = genai.Client(api_key=key)
-            
-            # Using gemini-2.0-flash which was verified in models.list()
+
             response = client.models.generate_content(
-                model="gemini-flash-latest",
+                model=GEMINI_MODEL,
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     max_output_tokens=4096,
@@ -48,7 +63,7 @@ def call_gemini(prompt: str) -> str:
             return response.text or ""
         except Exception as e:
             err = str(e)
-            print(f"Gemini API Error with key {key[:10]}...: {err}")
+            print(f"Gemini API Error (key #{idx}): {err}")
             if "429" in err or "quota" in err.lower() or "RESOURCE_EXHAUSTED" in err:
                 time.sleep(1)
                 continue

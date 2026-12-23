@@ -1,21 +1,26 @@
 @import "tailwindcss";
 
-/* A bank ledger: white paper, green-black ink, ruled lines, tabular figures. */
+/* Obsidian ledger design system shared across home and workspace pages. */
 @theme {
-  --color-paper: #fbfcfb;
-  --color-sheet: #ffffff;
-  --color-ink: #13201a;
-  --color-muted: #55645c;
-  --color-rule: #dbe2dd;
-  --color-accent: #0f5c43;
-  --color-accent-hover: #0a4734;
-  --color-accent-soft: #e8f1ec;
-  --color-debit: #a3341f;
-  --color-credit: #0f6b45;
+  --color-paper: #070806;
+  --color-sheet: #10140e;
+  --color-ink: #f4f7f0;
+  --color-muted: #9ba396;
+  --color-rule: rgba(255, 255, 255, 0.09);
+  --color-accent: #c4ff29;
+  --color-accent-hover: #d6ff66;
+  --color-accent-soft: #1a2412;
+  --color-debit: #ff8f73;
+  --color-credit: #c4ff29;
 }
 
 @theme inline {
-  --font-sans: var(--font-body);
+  --font-sans: var(--font-display), var(--font-body), sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
 }
 
 body {

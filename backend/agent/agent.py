@@ -13,6 +13,7 @@ from langgraph.graph import StateGraph, END
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage, AIMessage
 from agent.memory import get_memories, save_memory
+from agent.gemini_client import GEMINI_MODEL, get_keys
 from agent.tools import (
     get_spending_summary,
     detect_anomalies,
@@ -31,19 +32,14 @@ class AgentState(TypedDict):
 
 # ── LLM ───────────────────────────────────────────────────────────────────────
 def get_gemini_llm() -> ChatGoogleGenerativeAI:
-    keys = [
-        os.getenv("GEMINI_API_KEY_1"),
-        os.getenv("GEMINI_API_KEY_2"),
-        os.getenv("GEMINI_API_KEY_3"),
-    ]
-    valid_keys = [k for k in keys if k]
+    valid_keys = get_keys()
     if not valid_keys:
         raise ValueError("No Gemini API keys found in environment variables.")
-        
+
     api_key = random.choice(valid_keys)
 
     return ChatGoogleGenerativeAI(
-        model="gemini-flash-latest",
+        model=GEMINI_MODEL,
         google_api_key=api_key,
         max_tokens=1024,
         temperature=0.3,

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import Faq from "@/components/Faq";
 import Play from "@/components/Play";
 import Ask from "@/components/landing/Ask";
@@ -9,9 +8,6 @@ import Savings from "@/components/landing/Savings";
 import { CATEGORIES, MONTH, SPEND, TOTAL } from "@/components/landing/sample";
 import { rupees } from "@/components/format";
 import "./landing.css";
-
-const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display" });
-const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code" });
 
 const at = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
@@ -34,7 +30,7 @@ const KEPT = [
 
 export default function HomePage() {
   return (
-    <div className={`obsidian ${display.variable} ${code.variable}`}>
+    <div className="obsidian">
       <section className="relative">
         <Ribbons />
         <div className="relative max-w-5xl mx-auto px-5 py-16 sm:py-24 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
