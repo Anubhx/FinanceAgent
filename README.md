@@ -14,6 +14,12 @@
 
 <br/>
 
+## Launch video
+
+[![Kuber AI launch video. Opens the portfolio page with the player.](docs/brag.jpg)](https://anubhx.runs-on.dev/#/works/kuber)
+
+Watch it on [my portfolio](https://anubhx.runs-on.dev/#/works/kuber) or download [docs/brag.mp4](docs/brag.mp4). About 20 seconds, with sound.
+
 ## Demo
 
 <p align="center">
